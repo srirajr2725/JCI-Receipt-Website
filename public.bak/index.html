@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JCI Receipt Sender</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="loginScreen" class="login-screen">
+        <div class="panel login-panel">
+          <div class="brand-row">
+            <div class="logo-mark" aria-hidden="true">JCI</div>
+            <div>
+              <p class="eyebrow">JCI India Zone 17</p>
+              <h1>JCOM L GOBI 1.0 TABLE</h1>
+              <p class="subhead">GOBICHETTIPALAYAM</p>
+            </div>
+            <div class="logo-mark alt" aria-hidden="true">17</div>
+          </div>
+
+          <div class="login-copy">
+            <h2>Connect WhatsApp</h2>
+            <p>Scan the QR with the WhatsApp number that will send receipts. The dashboard opens only after the connection is active.</p>
+          </div>
+
+          <div class="qr-frame">
+            <div id="qrBox" class="qr-box" aria-live="polite">Requesting QR...</div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="secondary" id="refreshQrButton">Refresh QR</button>
+          </div>
+
+          <p id="loginStatus" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <section id="dashboardScreen" class="dashboard-screen" hidden>
+        <div class="session-bar">
+          <div>
+            <strong>WhatsApp connected</strong>
+            <span id="connectedPhone">-</span>
+          </div>
+          <button type="button" class="secondary compact" id="logoutButton">Logout</button>
+        </div>
+
+        <section class="workspace">
+          <div class="panel entry-panel">
+            <div class="brand-row">
+              <div class="logo-mark" aria-hidden="true">JCI</div>
+              <div>
+                <p class="eyebrow">JCI India Zone 17</p>
+                <h1>JCOM L GOBI 1.0 TABLE</h1>
+                <p class="subhead">GOBICHETTIPALAYAM</p>
+              </div>
+              <div class="logo-mark alt" aria-hidden="true">17</div>
+            </div>
+
+            <form id="receiptForm">
+              <div class="form-tools">
+                <span id="configStatus" class="config-pill">WhatsApp session connected</span>
+                <button type="button" class="secondary compact" id="nextNumberButton">Use next no.</button>
+              </div>
+
+              <div class="form-grid">
+                <label>
+                  <span>Recipient WhatsApp contact</span>
+                  <input name="recipientPhone" type="tel" list="contactList" placeholder="+919876543210" autocomplete="tel" required>
+                  <datalist id="contactList"></datalist>
+                </label>
+
+                <label>
+                  <span>Recipient contact name</span>
+                  <input name="recipientName" type="text" placeholder="Saved contact name" autocomplete="name">
+                </label>
+
+                <label>
+                  <span>Payer name</span>
+                  <input name="payerName" type="text" placeholder="Jc Name" autocomplete="name" required>
+                </label>
+
+                <label>
+                  <span>Amount</span>
+                  <input name="amount" type="number" min="1" step="0.01" placeholder="1500" required>
+                </label>
+
+                <label>
+                  <span>Amount in words</span>
+                  <input name="amountWords" type="text" placeholder="One Thousand Five Hundred" data-auto-filled="true" required>
+                </label>
+
+                <label>
+                  <span>Month and year</span>
+                  <input name="monthYear" type="month" required>
+                </label>
+
+                <label>
+                  <span>Payment method</span>
+                  <select name="paymentMethod" required>
+                    <option>Cash</option>
+                    <option>GPay</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>Receipt number</span>
+                  <input name="receiptNumber" type="text" placeholder="001" required>
+                </label>
+
+                <label>
+                  <span>Date</span>
+                  <input name="date" type="date" required>
+                </label>
+              </div>
+
+              <p class="send-row fixed-send">Receipt will be sent from the connected WhatsApp account to the selected contact.</p>
+
+              <div class="actions">
+                <button type="submit">Generate and send</button>
+                <button type="button" class="secondary" id="shareUrlButton">Copy filled URL</button>
+                <button type="button" class="secondary" id="clearButton">Clear</button>
+              </div>
+
+              <p id="status" class="status" role="status"></p>
+            </form>
+          </div>
+
+          <aside class="panel preview-panel">
+            <div class="preview-head">
+              <div>
+                <h2>Live receipt</h2>
+                <p class="preview-note">Updates before sending.</p>
+              </div>
+              <div class="preview-actions" id="resultActions" hidden>
+                <a id="viewLink" class="button secondary" target="_blank" rel="noreferrer">Open</a>
+                <a id="downloadLink" class="button" download>Download image</a>
+              </div>
+            </div>
+            <div class="receipt-stage">
+              <img id="receiptPreview" alt="Generated receipt preview">
+              <p id="previewEmpty">Start typing to preview the receipt.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="history-band">
+          <div class="history-head">
+            <h2>Recent receipts</h2>
+            <button class="secondary compact" id="refreshHistory">Refresh</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
